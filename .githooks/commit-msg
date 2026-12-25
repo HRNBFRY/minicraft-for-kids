@@ -1,0 +1,5 @@
+#!/bin/sh
+head -n1 "$1" | grep -q '^Merge ' && exit 0
+grep -qE '^AI: (Claude|Codex|Gemini|GeminiApp|Human)$' "$1" && exit 0
+echo 'コミット本文に「AI: Claude|Codex|Gemini|GeminiApp|Human」の行が必要です' >&2
+exit 1

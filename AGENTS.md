@@ -1,40 +1,40 @@
-# AGENTS — minicraft-for-kids 共通開発ルール
+# AGENTS — Minicraft（~/IP/Minicraft）
 
+日本語で作業。子ども向けマイクラ風ブラウザゲーム（素のES Modules＋three.js、ビルドなし、iPad・ゲームパッド・キーボード対応）。全AI（Claude・Codex・Gemini・Geminiアプリ）の共通入口は本書だけ。
 
-日本語で作業。以下の開発・セーブ保護ルールを守る。画像・映像の企画・生成指示・生成・編集・レビュー時は[全IP画像・映像運用正本](https://github.com/HRNBFRY/IP-BUSINESS/blob/main/07_operations/visual_generation_review_policy.md)の最新main全文を確認。その他の共通ルールは[適用先ルーター](https://github.com/HRNBFRY/IP-BUSINESS/blob/main/07_operations/ai_policy_routing.md)の該当行のみ。
+## 着手（この順で）
+1. `git status --short`・`git worktree list`。他者の未コミット変更は触らず・破棄しない。
+2. `git fetch` → `git pull --ff-only`。分岐・コンフリクトがあれば中断して人間に報告。
+3. `docs/STATUS.md`（現在の仕様と残件）と `docs/WORKLOG.md` の先頭10件（更新経緯）を読む。古い経緯は必要時のみ `git log`。
+4. `docs/ARCHITECTURE.md` で対象ファイルを特定し、それだけ読む。
 
-## 最優先ルール
+## セーブデータ保護（最優先）
+- `worlds/`・`profiles/` とプレイヤーの localStorage は子どもが遊んで作った大切なデータ。削除・初期化・上書きしない。保存形式の変更は互換維持。
+- 修正対象はゲーム本体（`js/`・`css/`・`index.html`）と文書。ワールド定義の追加・変更は依頼がある場合だけ（hookが既存ファイルの変更を止める。許可時のみ `ALLOW_SAVEDATA=1 git commit`）。
+- データ消失の可能性が少しでもあれば、変更せず人間に確認。
 
-**1. 作業開始前に、必ず最新のリモート状態を取得する。**
+## IP共通ルールの適用
+[ルーター](https://github.com/HRNBFRY/IP-BUSINESS/blob/main/07_operations/ai_policy_routing.md)の**今回の作業に該当する全行**を本repoにも適用する（ローカルは `git -C ~/IP/IP-BUSINESS fetch` 後に `git -C ~/IP/IP-BUSINESS show origin/main:07_operations/ファイル名`）。画像・映像を扱う時は[画像・映像運用正本](https://github.com/HRNBFRY/IP-BUSINESS/blob/main/07_operations/visual_generation_review_policy.md)の全文。特に:
+- 既存の実装・素材を優先して再利用。人間の採否は代行しない。公開範囲の変更・課金・外部送信は人間の承認が必要。
+- AI分担とモデルは[ai_model_policy](https://github.com/HRNBFRY/IP-BUSINESS/blob/main/07_operations/ai_model_policy.md)（定型CLI・コード修正はClaude／Codex、GUI・画面確認はGemini側）。
+- 成果は人間が開いて試せる状態で渡す。テストPASSだけで完了としない。
+- AI既定の紺色・黒系UIと、冗長な説明・重複表示は禁止。
+- 利用枠：使った契約のみ完了時に1回 `python3 ~/IP/SHARED-TOOLS/scripts/update_ai_quota.py <claude|codex|agy>`。
 
-- git pull を実行し、コンフリクト（分岐を含む）がある場合は作業を中断してユーザーに報告する。
-- pull を行わずに編集を開始してはいけない。
+## Git（必須）
+- remote は `HRNBFRY/minicraft-for-kids`（**public**。main への push は GitHub Pages に即公開される。秘密・個人情報を入れない）。
+- hook有効化（clone直後に一度）：`git config core.hooksPath .githooks`
+- 作業は作業木で：`git worktree add -b topic/<要旨> ~/IP/WORKTREES/Minicraft/<要旨> main`
+- `git add` はパス指定。`push --force`・`reset --hard`・履歴改変は禁止。push拒否は報告。
+- 同じコミットで `docs/WORKLOG.md` の先頭に1件追記し、仕様・残件が変われば `docs/STATUS.md` を置換更新。`js/`・`css/`・`index.html` を変えたら `js/core/constants.js` の `GAME_VERSION` を更新。
+- コミット本文に `AI: Claude|Codex|Gemini|GeminiApp|Human` の行（hookが検査）。
 
-**2. セーブデータ（ワールドデータ）はユーザーが遊んで作成した大切なデータ。**
+## 完了（必須）
+`python3 scripts/check.py` → コミット → 本体(main)で `git merge --no-ff topic/<要旨>` → `git push` → `git worktree remove` → `git branch -d` → `python3 scripts/check.py --done` がOK。
+中断時もコミットして残件を `docs/STATUS.md` に書く（残す作業木はパスと撤去条件も記載）。
 
-- GitHub リポジトリ側にある worlds/・profiles/ 配下のセーブデータを削除・初期化・上書きしてはいけない。
-- セーブデータの保存形式を変更する場合は、既存データとの互換性を維持する。
-- 必要がない限り、セーブデータ関連ファイルには一切変更を加えない。
+## 起動・確認
+`file://` は不可。`.claude/launch.json` の `minicraft-http`（ポートの正本は `~/Programs/PORTS.md`）。公開版は https://hrnbfry.github.io/minicraft-for-kids/ 。
 
-**3. コードの修正対象は、ゲーム本体（src/js、assets/css、index.html、UI 等）のみ。**
-
-- worlds/・profiles/ のセーブデータファイル自体はコード修正の対象外とする。
-
-**4. 作業終了後は変更内容を確認し、問題がなければコミットする。 コミット前に必ず以下を確認する。**
-
-- セーブデータが変更されていないこと
-- 不要なファイル（.DS_Store 等）が含まれていないこと
-- ビルドエラーがないこと
-
-**5. コミット後は git push を実行する。 push が拒否された場合は、勝手に force push せず状況を報告する。**
-
-## 禁止事項
-
-- git push --force
-- git reset --hard
-- セーブデータの削除・初期化
-- ユーザーへの確認なく履歴を書き換える操作
-
-## 不明な場合
-
-データ消失の可能性が少しでもある場合は、変更を行わずユーザーに確認する。
+## Geminiアプリ（ローカルに触れない場合）
+公開repoの main にある本書・`docs/STATUS.md`・`docs/WORKLOG.md` を読んで、レビュー・改善案を「対象ファイル／差分／確認方法」で返す。反映とコミットは依頼側AIか人間が行い、提案元が分かるよう WORKLOG に `GeminiApp` と記す。GitHubを読めない場合は依頼側が必要な内容を添付する。

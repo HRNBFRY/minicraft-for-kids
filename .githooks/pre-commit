@@ -1,0 +1,6 @@
+#!/bin/sh
+[ "$ALLOW_SAVEDATA" = 1 ] && exit 0
+changed=$(git diff --cached --name-only --no-renames --diff-filter=MD -- worlds profiles)
+[ -z "$changed" ] && exit 0
+printf 'セーブデータ保護: worlds/ profiles/ の変更・削除は止めています（依頼がある場合のみ ALLOW_SAVEDATA=1）\n%s\n' "$changed" >&2
+exit 1

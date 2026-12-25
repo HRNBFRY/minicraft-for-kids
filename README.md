@@ -1,5 +1,7 @@
 # minecraft-for-kids
 
+開発（人間・AI共通）は [AGENTS.md](AGENTS.md) から。
+
 ブラウザで動くマイクラ風ゲーム（Three.js製の静的サイト）。ビルド不要、`js/` `css/` `index.html` をそのまま配信するだけで動く。
 
 ## ローカルで試す
@@ -8,10 +10,10 @@
 
 ```bash
 # リポジトリのルートで実行
-python3 -m http.server 8765
+python3 -m http.server 8780
 ```
 
-起動後、ブラウザで [http://localhost:8765](http://localhost:8765) を開く。止めるには `Ctrl+C`。
+起動後、ブラウザで [http://localhost:8780](http://localhost:8780) を開く。止めるには `Ctrl+C`。
 
 （Claude Codeのプレビュー機能を使う場合は `.claude/launch.json` に同じ設定を登録済みなので、そちらから起動してもよい）
 
@@ -27,7 +29,7 @@ ipconfig getifaddr en0
 表示された値（例: `192.168.10.121`）を使って、iPhone/iPadのSafariで次を開く（ポート番号も忘れずに）。
 
 ```
-http://192.168.10.121:8765
+http://192.168.10.121:8780
 ```
 
 うまく開けない場合は次を確認する。
