@@ -1,0 +1,7 @@
+{
+  "_note": "Minicraft 起動用担当マップ。詳細は .ai/README.md で対象だけ選ぶ。",
+  "roles": {
+    "PM": ".ai/PM_CONTEXT.md",
+    "PM-AI": ".ai/PM-AI_CONTEXT.md"
+  }
+}
