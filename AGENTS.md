@@ -38,3 +38,4 @@
 
 ## Geminiアプリ（ローカルに触れない場合）
 公開repoの main にある本書・`docs/STATUS.md`・`docs/WORKLOG.md` を読んで、レビュー・改善案を「対象ファイル／差分／確認方法」で返す。反映とコミットは依頼側AIか人間が行い、提案元が分かるよう WORKLOG に `GeminiApp` と記す。GitHubを読めない場合は依頼側が必要な内容を添付する。
+- **視覚・UI見た目・画像生成の担当徹底**：画像生成（Codex/NB3.0）・UI見た目組込み・スクショ/実画面の目視QAを伴うタスクは **Antigravity `helium-medium` へ一括発注徹底**（Sonnet は純ロジック・ビルド・機械テスト専任）。
